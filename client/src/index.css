@@ -151,3 +151,65 @@ html{
   margin-left: auto;
   margin-right: auto;
 }
+.navbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:20px 60px;
+}
+
+.logoSection{
+    display:flex;
+    align-items:center;
+    gap:15px;
+}
+
+.logoSection h1{
+    margin:0;
+    font-size:3rem;
+    color:white;
+}
+
+.football{
+    width:55px;
+    height:55px;
+    border-radius:50%;
+}
+
+nav{
+    display:flex;
+    gap:20px;
+    align-items:center;
+}
+
+nav a{
+    color:#4d5cff;
+    text-decoration:none;
+    font-size:1.3rem;
+    font-weight:600;
+}
+
+nav a:hover{
+    color:white;
+}
+
+hr{
+    margin:0 60px;
+}
+/* Keep navigation above the Home section */
+.navbar {
+  position: relative !important;
+  z-index: 1000 !important;
+}
+
+.navbar nav,
+.navbar a {
+  position: relative !important;
+  z-index: 1001 !important;
+  pointer-events: auto !important;
+}
+
+#intro {
+  position: relative !important;
+  z-index: 1 !important;
+}

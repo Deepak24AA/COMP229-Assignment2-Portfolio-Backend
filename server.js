@@ -3,7 +3,9 @@ import app from "./server/express.js";
 import mongoose from "mongoose";
 
 mongoose
-  .connect(config.mongoUri)
+  .connect(config.mongoUri, {
+    family: 4,
+  })
   .then(() => {
     console.log("Connected to MongoDB database!");
   })
@@ -21,4 +23,3 @@ app.listen(config.port, (err) => {
   }
   console.info(`Server started on port ${config.port}.`);
 });
-

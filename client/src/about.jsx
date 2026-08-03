@@ -1,49 +1,59 @@
-import BBG from '../src/assets/BBG.jfif';
-import ux from '../src/assets/ux.png';
-import web from '../src/assets/web.png';
-import app from '../src/assets/app.png';
-import hire from '../src/assets/hire.jpg';
-import { Link } from 'react-router-dom';
-import '../src/index.css'
-import '../src/about.css'
+import ux from "../src/assets/ux.png";
+import web from "../src/assets/web.png";
+import app from "../src/assets/app.png";
+import "../src/about.css";
+
 export default function About() {
-     return <>
-     
-     <section id="skill">
-         
-          <span className="skillTitle">What I do</span>
-          <span className="skillDesc">I am a skilled and passionate web designer with experience in creating visually appealing and user-friendly websites. I have a strong understanding of design and a keen eye for detail. I am proficient in HTML, CSS, and JavaScript, as well as design software such as Adobe Photoshop and illustrator.</span> 
-          <div className="skillBar">
-               <img src={ux} alt="UIDesign" className="skillBarImg" />
-               <div className="skillBarText">
-               <h2>UI/UX Design</h2>
-               <p>This is a demo text, you can write your own content here.</p>
-               </div>
+  return (
+    <section id="skill">
+      <span className="skillTitle">About Me</span>
 
-          </div>
-          
-          <div className="skillBar">
-               <img src={web} alt="WebDesign" className="skillBarImg" />
-               <div className="skillBarText">
-               <h2>Web Design</h2>
-               <p>This text can be changed while making production ready website.</p>
-               </div>
+      <span className="skillDesc">
+        I am a Health Informatics Technology student at Centennial College with
+        experience in web development, databases, healthcare information
+        systems, software testing, and application development. I also have
+        professional experience working in healthcare as a Pharmacy Technician.
+      </span>
 
-          </div>
+      <div className="skillBar">
+        <img src={ux} alt="Healthcare Technology" className="skillBarImg" />
 
-          <div className="skillBar">
-               <img src={app} alt="AppDesign" className="skillBarImg" />
-               <div className="skillBarText">
-               <h2>App Design</h2>
-               <p>You can write text related to mobile app development.</p>
-               </div>
+        <div className="skillBarText">
+          <h2>Healthcare Technology</h2>
 
-          </div>
-          
-                  
-     </section>
-    
+          <p>
+            I understand healthcare workflows, clinical systems, data
+            management, and the importance of secure and accurate health
+            information.
+          </p>
+        </div>
+      </div>
 
-     </>
-    }
-    
+      <div className="skillBar">
+        <img src={web} alt="Web Development" className="skillBarImg" />
+
+        <div className="skillBarText">
+          <h2>Web Development</h2>
+
+          <p>
+            I have experience building web applications using React, Node.js,
+            Express, MongoDB, JavaScript, HTML, CSS, and REST APIs.
+          </p>
+        </div>
+      </div>
+
+      <div className="skillBar">
+        <img src={app} alt="Software and Database Development" className="skillBarImg" />
+
+        <div className="skillBarText">
+          <h2>Software and Database Development</h2>
+
+          <p>
+            I have worked with Java, C#, SQL, Oracle, MongoDB, GitHub, Visual
+            Studio, IntelliJ, Eclipse, and software testing tools.
+          </p>
+        </div>
+      </div>
+    </section>
+  );
+}

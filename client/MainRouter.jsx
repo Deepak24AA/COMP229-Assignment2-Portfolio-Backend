@@ -1,25 +1,25 @@
-import React from 'react'
-import { Route, Routes } from 'react-router-dom'
-import Home from './components/Home'
-import About from './src/about'
-import Contact from './src/contact'
-import Education from './src/education'
-import Project from './src/project'
-import Layout from './components/layout'
-const MainRouter = () => {
- return (<div>
- <Layout/>
- <Routes>
- 
-<Route exact path="/" element={<Home />} />
-<Route exact path="/about" element={<About />} />
-<Route exact path="/education" element={<Education />} />
-<Route exact path="/project" element={<Project />} />
-<Route exact path="/contact" element={<Contact />} />
- 
- </Routes>
- </div>
- )
-}
-export default MainRouter
+import React from "react";
+import { Routes, Route } from "react-router-dom";
 
+import Layout from "./components/layout.jsx";
+import Home from "./components/Home.jsx";
+import About from "./src/about.jsx";
+import Education from "./src/education.jsx";
+import Project from "./src/project.jsx";
+import Contact from "./src/contact.jsx";
+
+export default function MainRouter() {
+  return (
+    <>
+      <Layout />
+
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/about" element={<About />} />
+        <Route path="/education" element={<Education />} />
+        <Route path="/project" element={<Project />} />
+        <Route path="/contact" element={<Contact />} />
+      </Routes>
+    </>
+  );
+}

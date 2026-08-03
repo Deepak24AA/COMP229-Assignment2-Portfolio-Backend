@@ -4,7 +4,7 @@ const config = {
   jwtSecret: process.env.JWT_SECRET || "YOUR_secret_key",
   mongoUri:
   process.env.MONGO_URI ||
-  "mongodb+srv://dsharmarpht_db_user:Parth0305@cluster0.8dgnhr8.mongodb.net/MyPortfolio?retryWrites=true&w=majority&appName=Cluster0",
+  "mongodb://127.0.0.1:27017/MyPortfolio",
   };
 
 export default config;
