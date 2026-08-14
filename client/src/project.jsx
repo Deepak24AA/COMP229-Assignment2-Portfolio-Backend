@@ -1,6 +1,9 @@
 import { useEffect, useState } from "react";
 import "../src/project.css";
 
+const API_BASE_URL =
+  "https://comp229-assignment2-portfolio-backend-5jjx.onrender.com";
+
 export default function Project() {
   const [projects, setProjects] = useState([]);
 
@@ -20,7 +23,7 @@ export default function Project() {
 
   const loadProjects = async () => {
     try {
-      const response = await fetch("http://localhost:3000/api/projects");
+      const response = await fetch(`${API_BASE_URL}/api/projects`);
       const data = await response.json();
 
       if (!response.ok) {
@@ -61,8 +64,8 @@ export default function Project() {
 
     try {
       const url = editingId
-        ? `http://localhost:3000/api/projects/${editingId}`
-        : "http://localhost:3000/api/projects";
+        ? `${API_BASE_URL}/api/projects/${editingId}`
+        : `${API_BASE_URL}/api/projects`;
 
       const method = editingId ? "PUT" : "POST";
 
@@ -80,7 +83,11 @@ export default function Project() {
         throw new Error(data.error || "Unable to save project.");
       }
 
-      alert(editingId ? "Project updated successfully." : "Project added successfully.");
+      alert(
+        editingId
+          ? "Project updated successfully."
+          : "Project added successfully."
+      );
 
       resetForm();
       loadProjects();
@@ -117,7 +124,7 @@ export default function Project() {
 
     try {
       const response = await fetch(
-        `http://localhost:3000/api/projects/${projectId}`,
+        `${API_BASE_URL}/api/projects/${projectId}`,
         {
           method: "DELETE",
         }

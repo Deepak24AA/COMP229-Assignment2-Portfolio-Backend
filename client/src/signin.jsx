@@ -22,7 +22,7 @@ export default function Signin() {
 
     try {
       const response = await fetch(
-        "http://localhost:3000/api/auth/signin",
+        "https://comp229-assignment2-portfolio-backend-5jjx.onrender.com/api/auth/signin",
         {
           method: "POST",
           headers: {

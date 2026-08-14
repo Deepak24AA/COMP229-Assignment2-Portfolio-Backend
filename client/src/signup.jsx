@@ -19,13 +19,16 @@ export default function Signup() {
     event.preventDefault();
 
     try {
-      const response = await fetch("http://localhost:3000/api/users", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify(user),
-      });
+      const response = await fetch(
+        "https://comp229-assignment2-portfolio-backend-5jjx.onrender.com/api/users",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify(user),
+        }
+      );
 
       const data = await response.json();
 
@@ -40,7 +43,6 @@ export default function Signup() {
         email: "",
         password: "",
       });
-
     } catch (err) {
       alert(err.message);
     }
@@ -52,7 +54,6 @@ export default function Signup() {
 
       <div className="contactContainer">
         <form className="contactForm" onSubmit={handleSubmit}>
-
           <label>Name</label>
           <input
             type="text"
@@ -80,10 +81,7 @@ export default function Signup() {
             required
           />
 
-          <button type="submit">
-            Register
-          </button>
-
+          <button type="submit">Register</button>
         </form>
       </div>
     </section>

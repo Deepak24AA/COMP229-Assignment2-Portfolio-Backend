@@ -1,6 +1,9 @@
 import { useState } from "react";
 import "../src/contact.css";
 
+const API_BASE_URL =
+  "https://comp229-assignment2-portfolio-backend-5jjx.onrender.com";
+
 export default function Contact() {
   const [formData, setFormData] = useState({
     firstName: "",
@@ -22,7 +25,7 @@ export default function Contact() {
     event.preventDefault();
 
     try {
-      const response = await fetch("http://localhost:3000/api/contacts", {
+      const response = await fetch(`${API_BASE_URL}/api/contacts`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -59,9 +62,7 @@ export default function Contact() {
       <h1>Contact Me</h1>
 
       <div className="contactContainer">
-
         <form className="contactForm" onSubmit={handleSubmit}>
-
           <label htmlFor="firstName">First Name</label>
           <input
             id="firstName"
@@ -103,11 +104,9 @@ export default function Contact() {
           />
 
           <button type="submit">Submit</button>
-
         </form>
 
         <div className="contactDetails">
-
           <h2>Contact Information</h2>
 
           <p>
@@ -136,9 +135,7 @@ export default function Contact() {
           <p>
             <strong>Location:</strong> Brampton, Ontario
           </p>
-
         </div>
-
       </div>
     </section>
   );

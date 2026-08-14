@@ -1,6 +1,9 @@
 import { useEffect, useState } from "react";
 import "../src/education.css";
 
+const API_BASE_URL =
+  "https://comp229-assignment2-portfolio-backend-5jjx.onrender.com";
+
 export default function Education() {
   const [qualifications, setQualifications] = useState([]);
 
@@ -21,7 +24,7 @@ export default function Education() {
   const loadQualifications = async () => {
     try {
       const response = await fetch(
-        "http://localhost:3000/api/qualifications"
+        `${API_BASE_URL}/api/qualifications`
       );
 
       const data = await response.json();
@@ -66,8 +69,8 @@ export default function Education() {
 
     try {
       const url = editingId
-        ? `http://localhost:3000/api/qualifications/${editingId}`
-        : "http://localhost:3000/api/qualifications";
+        ? `${API_BASE_URL}/api/qualifications/${editingId}`
+        : `${API_BASE_URL}/api/qualifications`;
 
       const method = editingId ? "PUT" : "POST";
 
@@ -128,7 +131,7 @@ export default function Education() {
 
     try {
       const response = await fetch(
-        `http://localhost:3000/api/qualifications/${qualificationId}`,
+        `${API_BASE_URL}/api/qualifications/${qualificationId}`,
         {
           method: "DELETE",
         }
